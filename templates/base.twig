@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 2 - Slim & Twig</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
+        nav { background: #2c3e50; padding: 12px; margin-bottom: 20px; border-radius: 5px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+        .card { background: white; padding: 20px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: #34495e; color: white; }
+        .active-lesson { background-color: #ffeaa7; font-weight: bold; border: 2px solid #d63031; }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <a href="/">Strona główna (NivoSlider)</a>
+        <a href="/galeria">Galeria (Lightbox)</a>
+        <a href="/plan">Plan zajęć</a>
+        <a href="/kontakt">Kontakt (Mapa + PHPMailer)</a>
+        <a href="/widoki-ui">Szablony UI (Punkt 2)</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

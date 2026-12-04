@@ -1,0 +1,65 @@
+{% extends "base.twig" %}
+{% block content %}
+<div class="card">
+    <h3>2a. Widok formularza logowania i wylogowania</h3>
+    <form>
+        <input type="text" placeholder="Login">
+        <input type="password" placeholder="Hasło">
+        <button type="button">Zaloguj</button>
+    </form>
+    <p><a href="#">Zarejestruj się</a> | <a href="#">Resetuj hasło</a></p>
+    <hr>
+    {% if user.logged_in %}
+        <p>Zalogowany jako: <strong>{{ user.username }}</strong> | <a href="#">Wyloguj się</a></p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>2b. Widok wiadomości #1 – Powiadomienie pocztowe</h3>
+    <p>Witaj <strong>{{ event_mail.first_name }} {{ event_mail.last_name }}</strong>,</p>
+    <p>Przypominamy o nadchodzącym wydarzeniu: <strong>{{ event_mail.event_name }}</strong>.</p>
+    <ul>
+        <li><strong>Data:</strong> {{ event_mail.event_date }}</li>
+        <li><strong>Miejsce:</strong> {{ event_mail.event_place }}</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>2c. Widok wiadomości #2 – Odnośnik dostępowy</h3>
+    <p>Dzień dobry <strong>{{ access_mail.first_name }} {{ access_mail.last_name }}</strong>,</p>
+    <p>Przyznano Ci dostęp do zasobu: <strong>{{ access_mail.resource }}</strong>.</p>
+    <p>Twój link dostępowy: <a href="{{ access_mail.link }}">{{ access_mail.link }}</a></p>
+</div>
+
+<div class="card">
+    <h3>2d. Widok zawartości katalogu</h3>
+    <p><strong>Ścieżka:</strong> {{ directory.path }}</p>
+    <p><strong>Ilość katalogów:</strong> {{ directory.dir_count }} | <strong>Ilość plików:</strong> {{ directory.file_count }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Nazwa</th>
+                <th>Typ wpisu</th>
+                <th>Rozszerzenie</th>
+                <th>Rozmiar</th>
+                <th>Odczyt (R)</th>
+                <th>Zapis (W)</th>
+                <th>Wykonanie (X)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in directory.items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.is_dir ? 'Katalog' : 'Plik' }}</td>
+                    <td>{{ item.type }}</td>
+                    <td>{{ item.size }}</td>
+                    <td>{{ item.read ? 'TAK' : 'NIE' }}</td>
+                    <td>{{ item.write ? 'TAK' : 'NIE' }}</td>
+                    <td>{{ item.exec ? 'TAK' : 'NIE' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.twig" %}
+{% block content %}
+<div class="card">
+    <h2>Plan zajęć (Punkt 3)</h2>
+    <p>
+        Konfiguracja widoku:
+        <a href="/plan?hours={{ config.show_hours ? '0' : '1' }}&nr={{ config.show_nr ? '1' : '0' }}&transposed={{ config.transposed ? '1' : '0' }}">[Przełącz godziny]</a> |
+        <a href="/plan?hours={{ config.show_hours ? '1' : '0' }}&nr={{ config.show_nr ? '0' : '1' }}&transposed={{ config.transposed ? '1' : '0' }}">[Przełącz nr lekcji]</a> |
+        <a href="/plan?hours={{ config.show_hours ? '1' : '0' }}&nr={{ config.show_nr ? '1' : '0' }}&transposed={{ config.transposed ? '0' : '1' }}"><strong>[Zamień wiersze z kolumnami (Transpozycja)]</strong></a>
+    </p>
+
+    {% if not config.transposed %}
+        <table>
+            <thead>
+                <tr>
+                    {% if config.show_nr %}<th>Nr</th>{% endif %}
+                    {% if config.show_hours %}<th>Godziny</th>{% endif %}
+                    {% for day in headers %}
+                        <th>{{ day }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for nr, hour in hours %}
+                    <tr>
+                        {% if config.show_nr %}<td><strong>{{ nr }}</strong></td>{% endif %}
+                        {% if config.show_hours %}<td>{{ hour }}</td>{% endif %}
+                        {% for dayIndex, day in headers %}
+                            {% set isCurrent = (nr == config.current_lesson and dayIndex == config.current_day) %}
+                            <td class="{{ isCurrent ? 'active-lesson' : '' }}">
+                                {{ lessons[nr][dayIndex] }}
+                                {% if isCurrent %}<br><small>(Aktualna lekcja)</small>{% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Dzień / Lekcja</th>
+                    {% for nr, hour in hours %}
+                        <th>
+                            {% if config.show_nr %}Lekcja {{ nr }}<br>{% endif %}
+                            {% if config.show_hours %}<small>{{ hour }}</small>{% endif %}
+                        </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for dayIndex, day in headers %}
+                    <tr>
+                        <th>{{ day }}</th>
+                        {% for nr, hour in hours %}
+                            {% set isCurrent = (nr == config.current_lesson and dayIndex == config.current_day) %}
+                            <td class="{{ isCurrent ? 'active-lesson' : '' }}">
+                                {{ lessons[nr][dayIndex] }}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

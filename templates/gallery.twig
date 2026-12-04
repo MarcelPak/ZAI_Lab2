@@ -1,0 +1,22 @@
+{% extends "base.twig" %}
+{% block head %}
+    <link rel="stylesheet" href="/assets/libs/lightbox/lightbox.min.css">
+    <script src="/assets/libs/jquery/jquery.min.js"></script>
+    <script src="/assets/libs/lightbox/lightbox.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Galeria zdjęć (Lightbox)</h2>
+    <form method="post" action="/galeria" enctype="multipart/form-data" style="margin-bottom: 20px;">
+        <input type="file" name="photo" accept="image/*" required>
+        <button type="submit">Prześlij zdjęcie</button>
+    </form>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        {% for img in images %}
+            <a href="/media/{{ img }}" data-lightbox="galeria" data-title="{{ img }}">
+                <img src="/media/{{ img }}" style="width: 150px; height: 100px; object-fit: cover; border: 1px solid #ccc;">
+            </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

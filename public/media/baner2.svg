@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300">
+  <rect width="700" height="300" fill="#27ae60"/>
+  <text x="50%" y="45%" font-family="Arial" font-size="28" fill="white" text-anchor="middle">ARCHITEKTURA MVC W PHP 8</text>
+  <text x="50%" y="60%" font-family="Arial" font-size="18" fill="#ecf0f1" text-anchor="middle">NivoSlider • Lightbox • OpenStreetMap • PHPMailer</text>
+</svg>

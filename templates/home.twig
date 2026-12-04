@@ -1,0 +1,31 @@
+{% extends "base.twig" %}
+{% block head %}
+    <link rel="stylesheet" href="/assets/libs/swiper/swiper-bundle.min.css">
+    <script src="/assets/libs/swiper/swiper-bundle.min.js"></script>
+    <style>
+        .swiper { width: 700px; height: 300px; margin: 20px auto; border-radius: 6px; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Strona główna - Przewijane banery (Swiper / NivoSlider)</h2>
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="/media/baner1.svg" alt="Baner 1"></div>
+            <div class="swiper-slide"><img src="/media/baner2.svg" alt="Baner 2"></div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<script>
+    new Swiper(".mySwiper", {
+        loop: true,
+        autoplay: { delay: 2500, disableOnInteraction: false },
+        pagination: { el: ".swiper-pagination", clickable: true },
+        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+    });
+</script>
+{% endblock %}
